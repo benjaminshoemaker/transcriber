@@ -10,8 +10,14 @@
 
 set -e
 
-VENV_DIR="${WHISPERX_VENV:-$HOME/.whisperx-venv}"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+
+# Load .env.local if present
+if [ -f "$SCRIPT_DIR/.env.local" ]; then
+    export $(grep -v '^#' "$SCRIPT_DIR/.env.local" | xargs)
+fi
+
+VENV_DIR="${WHISPERX_VENV:-$HOME/.whisperx-venv}"
 HF_TOKEN="${HF_TOKEN:-}"
 
 # Parse arguments
